@@ -19,7 +19,7 @@ its `list.json`) and a phone template with placeholder screenshots. Your reels a
 1. Install [Claude Code](https://claude.com/claude-code) (CLI, desktop app or VS Code extension).
 2. Clone the repo and open it with Claude:
    ```bash
-   git clone <this repo's URL> reels-generator
+   git clone https://github.com/DGOSalazar/reels-generator.git
    cd reels-generator
    claude
    ```
