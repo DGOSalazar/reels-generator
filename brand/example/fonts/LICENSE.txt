@@ -1,0 +1,2 @@
+Inter (SIL Open Font License 1.1) and Material Symbols Rounded (Apache 2.0), from Google Fonts.
+MaterialSymbolsRounded.woff2 is a subset with only some icons (see ../brand.css).

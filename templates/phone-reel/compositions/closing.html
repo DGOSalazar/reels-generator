@@ -1,0 +1,49 @@
+<template>
+  <!-- Closing (4 s): brand, what it is, price and where to go. The price comes from the index variables. -->
+  <style>
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    /* Everything between 320 and ~1000 px high: above 840 the safe zone is wider. */
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      gap: 28px; text-align: center; padding: 330px 150px 0; font-family: 'Inter', sans-serif; }
+    #closing-logo { font: 800 96px/1 'Inter', sans-serif; letter-spacing: -3px; color: #fff; }
+    #closing-logo i { display: inline-block; width: 26px; height: 26px; margin-right: 18px; vertical-align: middle; background: #22D3EE; border-radius: 8px; transform: rotate(45deg); }
+    #closing-tag { font: 600 50px/1.15 'Inter', sans-serif; color: #A5F3FC; }
+    #closing-promo { font: 800 28px/1 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #0B1220;
+      background: #C4B5FD; border-radius: 40px; padding: 14px 30px; }
+    #closing-price { display: flex; align-items: baseline; gap: 22px; color: #fff; }
+    #closing-before { font: 600 46px/1 'Inter', sans-serif; opacity: .7; text-decoration: line-through; text-decoration-thickness: 4px; }
+    #closing-now { font: 800 92px/1 'Inter', sans-serif; text-shadow: 0 0 40px rgba(34, 211, 238, .5); }
+    #closing-cur { font: 700 34px/1 'Inter', sans-serif; }
+    #closing-btn { font: 800 44px/1 'Inter', sans-serif; color: #0B1220; border-radius: 70px; padding: 28px 66px;
+      background: linear-gradient(135deg, #67E8F9, #22D3EE); box-shadow: 0 20px 60px rgba(34, 211, 238, .45); }
+    #closing-url { font: 700 40px/1 'Inter', sans-serif; color: #fff; letter-spacing: .03em; }
+    #closing-url b { color: #67E8F9; }
+  </style>
+  <div id="root" data-composition-id="closing" data-width="1080" data-height="1920">
+    <div id="closing-logo"><i></i>yourbrand</div>
+    <div id="closing-tag">One line on what you sell</div>
+    <div id="closing-promo" data-var-text="promo">Launch offer · 35% OFF</div>
+    <div id="closing-price">
+      <span id="closing-before" data-var-text="price-before">$29</span>
+      <span id="closing-now" data-var-text="price">$19</span>
+      <span id="closing-cur">USD</span>
+    </div>
+    <div id="closing-btn">Try it now →</div>
+    <div id="closing-url">👉 <b>yourbrand.com</b></div>
+  </div>
+  <script>
+    // No promo or no struck-through price: remove them (empty variables must not leave gaps).
+    const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+    if (v.promo === '') document.getElementById('closing-promo').remove();
+    if (v['price-before'] === '') document.getElementById('closing-before').remove();
+
+    const tl = gsap.timeline({ paused: true });
+    const pieces = ['#closing-logo', '#closing-tag', '#closing-promo', '#closing-price', '#closing-btn', '#closing-url'].filter((s) => document.querySelector(s));
+    tl.fromTo(pieces, { y: 60, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(2)', stagger: 0.14 }, 0.1);
+    if (document.querySelector('#closing-before')) {
+      tl.fromTo('#closing-now', { scale: 0.6 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' }, 0.75);
+    }
+    tl.fromTo('#closing-btn', { scale: 1 }, { scale: 1.07, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 1.3);
+    window.__timelines['closing'] = tl;
+  </script>
+</template>

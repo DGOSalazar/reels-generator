@@ -1,0 +1,37 @@
+<template>
+  <!-- Hook (3.5 s): frame 0 already says something (it is the reel's thumbnail). -->
+  <style>
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    /* Above 840 px the safe zone reaches 888 px on the right (below, TikTok's bar closes it at 780). */
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      gap: 26px; text-align: center; padding: 360px 150px 0; font-family: 'Inter', sans-serif; }
+    #hook-pill { font: 800 34px/1 'Inter', sans-serif; letter-spacing: .1em; color: #0B1220;
+      background: linear-gradient(135deg, #67E8F9, #22D3EE); border-radius: 60px; padding: 20px 42px;
+      box-shadow: 0 0 60px rgba(34, 211, 238, .45), 0 14px 40px rgba(0, 0, 0, .5); }
+    #hook-t1 { font: 700 70px/1.05 'Inter', sans-serif; color: #fff; letter-spacing: -1.5px; }
+    #hook-t2 { font: 800 112px/1 'Inter', sans-serif; color: #67E8F9; letter-spacing: -3px; text-shadow: 0 0 40px rgba(167, 139, 250, .45); }
+    #hook-t3 { font: 700 54px/1.1 'Inter', sans-serif; color: #fff; }
+    #hook-t3 b { color: #C4B5FD; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-pill">STILL DOING IT BY HAND?</div>
+    <div id="hook-t1">Your whole process</div>
+    <div id="hook-t2">in one app</div>
+    <div id="hook-t3">ready in <b>2 minutes</b></div>
+  </div>
+  <script>
+    gsap.registerPlugin(SplitText);
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already shows the pill and the first line (thumbnail).
+    tl.fromTo('#hook-pill', { scale: 0.92, opacity: 1 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' }, 0);
+    tl.fromTo('#hook-t1', { y: 0, opacity: 1 }, { y: 0, opacity: 1, duration: 0.01 }, 0);
+    const chars = new SplitText('#hook-t2', { type: 'chars' }).chars;
+    tl.fromTo(chars, { yPercent: 110, rotate: 8, opacity: 0 },
+      { yPercent: 0, rotate: 0, opacity: 1, duration: 0.55, ease: 'back.out(2.2)', stagger: 0.035 }, 0.35);
+    tl.fromTo('#hook-t3', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 1.0);
+    // Pulse of the strong word and exit before the clip ends.
+    tl.fromTo('#hook-t2', { scale: 1 }, { scale: 1.06, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 1.7);
+    tl.fromTo('#root', { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.9, duration: 0.4, ease: 'power2.in' }, 3.05);
+    window.__timelines['hook'] = tl;
+  </script>
+</template>

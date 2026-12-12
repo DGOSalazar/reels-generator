@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  "phone-reel" template · 1080×1920 · 30 fps · 16 s
+  hook (0–3.5) → demo on a phone (3.5–12) → closing with price (12–16)
+
+  For a new reel: `npm run new -- <name>` (copies this to reels/<name>),
+  change the texts in the variables below and in compositions/*.html, put your real screenshots in
+  assets/screenshots/ (npm run capture) and adjust the timeline in compositions/demo.html.
+  Colors and font: the --brand tokens below (take them from brand/<name>/brand.css). Rules in CLAUDE.md.
+-->
+<html
+  lang="en"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"price-before","type":"string","label":"Struck-through price (empty = none)","default":"$29"},
+    {"id":"price","type":"string","label":"Price","default":"$19"},
+    {"id":"promo","type":"string","label":"Promo label (empty = none)","default":"Launch offer · 35% OFF"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B1220; }
+      #root { width: 100%; height: 100%; position: relative; font-family: 'Inter', sans-serif; }
+      /* Background: a full-bleed layer, not the root (the root loses its fill with shader transitions). */
+      #bg { position: absolute; inset: 0; z-index: 0;
+        background: radial-gradient(1100px 900px at 50% -5%, #1E2A4A 0%, #141C2F 45%, #0B1220 100%); }
+      #bg .glow { position: absolute; border-radius: 50%; filter: blur(110px); }
+      #bg .l1 { width: 760px; height: 760px; left: -300px; bottom: -240px; background: rgba(34, 211, 238, .22); }
+      #bg .l2 { width: 620px; height: 620px; right: -280px; top: 160px; background: rgba(167, 139, 250, .22); }
+      #dots { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+      #dots i { position: absolute; top: -30px; border-radius: 50%; background: #fff; }
+      .scene { z-index: 2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+      <div id="bg" data-layout-ignore><div class="glow l1"></div><div class="glow l2"></div></div>
+      <div id="dots" data-layout-ignore data-layout-allow-overflow></div>
+
+      <div id="hook" class="scene" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="demo" class="scene" data-composition-id="demo" data-composition-src="compositions/demo.html"
+        data-start="3.5" data-duration="8.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="closing" class="scene" data-composition-id="closing" data-composition-src="compositions/closing.html"
+        data-start="12" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Music: put the file in assets/music.mp3 (npm run compose / npm run music) and set data-media-start
+           (the second of the song where it starts). Without music, delete this tag. -->
+      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="16" data-media-start="0"
+        data-volume="1" data-fade-in="0.4" data-fade-out="2.5" data-track-index="5"></audio>
+    </div>
+
+    <script>
+      // Deterministic floating dots: fixed seed and finite tweens (no repeat: -1, no unseeded Math.random).
+      (function () {
+        let seed = 7;
+        const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const box = document.getElementById('dots');
+        const tl = gsap.timeline({ paused: true });
+        for (let i = 0; i < 40; i++) {
+          const c = document.createElement('i');
+          const s = 3 + rand() * 7;
+          c.style.cssText = `left:${(rand() * 100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;opacity:${(0.12 + rand() * 0.3).toFixed(2)}`;
+          box.appendChild(c);
+          const lap = 12 + rand() * 10;          // seconds to cross the screen (rising)
+          // The first stretch starts mid-way (the dots are already there on frame 0).
+          const y0 = rand() * 1990;
+          const first = lap * y0 / 2020;
+          tl.fromTo(c, { y: y0, x: 0 }, { y: -30, x: 20, duration: first, ease: 'none' }, 0);
+          for (let k = first; k < 16; k += lap) {
+            tl.fromTo(c, { y: 1990, x: 0 }, { y: -30, x: 30 - rand() * 60, duration: lap, ease: 'none' }, k);
+          }
+        }
+        window.__timelines['main'] = tl;
+      })();
+    </script>
+  </body>
+</html>

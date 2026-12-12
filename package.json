@@ -1,0 +1,26 @@
+{
+  "name": "reels-generator",
+  "version": "1.0.0",
+  "description": "Vertical reels with Claude Code, HyperFrames and GSAP: sourced script, free media, voice, music and render",
+  "scripts": {
+    "new": "node scripts/new.mjs",
+    "hf": "node scripts/hf.mjs",
+    "capture": "node scripts/capture.mjs",
+    "music": "node scripts/music.mjs",
+    "sheet": "node scripts/sheet.mjs",
+    "doctor": "node scripts/hf.mjs doctor",
+    "voice": "node scripts/voice.mjs",
+    "compose": "node scripts/py.mjs scripts/compose.py",
+    "list": "node scripts/list-reel.mjs",
+    "media": "node scripts/media.mjs",
+    "videos": "node scripts/videos.mjs"
+  },
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "hyperframes": "^0.10.29",
+    "playwright": "^1.65.2"
+  },
+  "private": true
+}

@@ -1,0 +1,26 @@
+/*
+ * Example brand — replace it with yours (ask Claude: "Adapt the project to my brand: …").
+ *
+ * brand.json is what the list reels use: name, url, logo (PNG, square, ≥ 240 px), button text,
+ * font (a .woff2 with a free license, e.g. from Google Fonts) and the icon font.
+ * This file documents the brand tokens for hand-made reels (templates/phone-reel) and for Claude.
+ *
+ * Icons: Material Symbols Rounded, subset in fonts/MaterialSymbolsRounded.woff2:
+ *   account_balance all_inclusive arrow_forward attach_money auto_awesome bar_chart bolt brush calendar_month
+ *   chat check_circle cloud_done construction credit_card currency_exchange delete_forever encrypted
+ *   event_available flag forum gavel groups handshake hourglass_top inventory_2 language lightbulb
+ *   local_shipping map memory money_off newspaper notifications_active payments pest_control psychology
+ *   qr_code_2 request_quote rocket_launch savings schedule school send share smart_toy smartphone sms
+ *   sports_esports storefront timer trending_up videocam visibility warning
+ * For another icon, download the subset again from fonts.googleapis.com/css2 with every name in
+ * icon_names=… (alphabetical order) and replace the .woff2.
+ */
+:root {
+  --brand-bg: #0B1220;
+  --brand-surface: #141C2F;
+  --brand-text: #F1F5F9;
+  --brand-text-2: #A9B4C7;
+  --brand-accent: #22D3EE;   /* main action color */
+  --brand-accent-2: #A78BFA; /* secondary */
+  --brand-font: 'Inter', sans-serif;
+}

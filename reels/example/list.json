@@ -1,0 +1,55 @@
+{
+  "brand": "example",
+  "lang": "en",
+  "theme": "cosmos",
+  "voice": "en-US-GuyNeural",
+  "speed": "+12%",
+  "music": { "bpm": 100, "key": 0 },
+  "hook": {
+    "icon": "rocket_launch",
+    "kicker": "Apollo 11 · July 1969",
+    "title": "The Moon landing ran on <shine>4 KB of memory</shine>",
+    "voiceover": "The first Moon landing ran on a computer with about four kilobytes of memory.",
+    "media": { "search": "Apollo 11 launch Saturn V", "pick": 1 }
+  },
+  "items": [
+    {
+      "number": "01",
+      "icon": "memory",
+      "tint": "teal",
+      "kicker": "Apollo Guidance Computer",
+      "title": "2,048 words of <shine>erasable memory</shine>",
+      "detail": "About 4 KB of RAM and 72 KB of read-only rope memory, woven by hand.",
+      "source": "nasa.gov",
+      "voiceover": "Two thousand forty-eight words of erasable memory. The program itself was woven by hand into rope memory.",
+      "media": { "search": "Apollo guidance computer DSKY", "pick": 1 }
+    },
+    {
+      "number": "02",
+      "icon": "groups",
+      "tint": "purple",
+      "kicker": "July 20, 1969",
+      "title": "About <shine>650 million</shine> people watched",
+      "detail": "The largest TV audience in history at the time, by NASA's estimate.",
+      "source": "nasa.gov",
+      "voiceover": "About six hundred fifty million people watched it live on TV.",
+      "media": { "search": "Apollo 11 Aldrin Moon surface", "pick": 1 }
+    },
+    {
+      "number": "03",
+      "icon": "inventory_2",
+      "tint": "amber",
+      "kicker": "The way back",
+      "title": "<shine>21.5 kg</shine> of Moon rocks",
+      "detail": "Armstrong and Aldrin brought back 47.5 lb of lunar samples.",
+      "source": "nasa.gov",
+      "voiceover": "And they brought back twenty-one and a half kilos of Moon rocks.",
+      "media": { "search": "Apollo 11 lunar sample rock", "pick": 1 }
+    }
+  ],
+  "closing": {
+    "title": "If they did it with 4 KB, <shine>what can you build?</shine>",
+    "icon": "rocket_launch",
+    "voiceover": "If they did it with four kilobytes, what can you build?"
+  }
+}

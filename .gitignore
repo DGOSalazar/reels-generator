@@ -1,0 +1,16 @@
+node_modules/
+vendor/
+.hyperframes/
+.venv/
+.cache/
+renders/
+videos/
+captures/output/
+*.mp4
+*.mov
+*.webm
+*.sheet.png
+# Generated music (and any copyrighted song used locally) is not versioned.
+reels/**/assets/music.mp3
+# Downloaded B-roll videos are versioned so a reel rebuilds identically.
+!reels/**/assets/media/*.mp4

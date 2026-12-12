@@ -1,0 +1,8 @@
+{
+  "name": "Your Brand",
+  "url": "yourbrand.com",
+  "logo": "logo.png",
+  "button": "Learn more",
+  "font": { "family": "Inter", "file": "fonts/Inter.woff2" },
+  "icons": "fonts/MaterialSymbolsRounded.woff2"
+}

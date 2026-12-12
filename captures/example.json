@@ -1,0 +1,9 @@
+[
+  {"go":"/"},
+  {"shot":"screen-1","full":true},
+  {"click":{"role":"link","name":"Pricing"}},
+  {"wait":1500},
+  {"text":{"in":"h1","find":"Pricing","put":"Simple pricing"}},
+  {"hide":".cookie-banner"},
+  {"shot":"screen-2"}
+]

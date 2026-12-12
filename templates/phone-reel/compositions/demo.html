@@ -1,0 +1,108 @@
+<template>
+  <!--
+    Demo on the phone (8.5 s). The screens are REAL screenshots of the product (npm run capture);
+    the ones in assets/screenshots/ are placeholders. Screen = 452×950 px; a screenshot 780 px wide is
+    shown at scale 0.5795: multiply its coordinates by that to place the finger.
+  -->
+  <style>
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; }
+
+    /* Caption of each step: inside the safe zone (288–1248 px high). */
+    .demo-cap { position: absolute; left: 120px; right: 120px; top: 300px; text-align: center; }
+    .demo-cap .step { display: block; font: 800 28px/1 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #67E8F9; }
+    .demo-cap .big { display: block; margin-top: 12px; font: 700 58px/1.05 'Inter', sans-serif; letter-spacing: -1px; color: #fff; text-shadow: 0 10px 40px rgba(0, 0, 0, .55); }
+    .demo-cap .big em { font-style: normal; color: #C4B5FD; }
+
+    /* Phone: 480×980, centered; the bottom fades out beyond the safe zone. */
+    #demo-phone { position: absolute; left: 300px; top: 440px; width: 480px; height: 980px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); }
+    #demo-phone .frame { position: absolute; inset: 0; border-radius: 64px; background: #05080F;
+      box-shadow: 0 0 0 3px #2A3550, 0 40px 100px rgba(0, 0, 0, .8); }
+    #demo-phone .notch { position: absolute; top: 20px; left: 50%; width: 150px; height: 26px; margin-left: -75px; border-radius: 16px; background: #000; z-index: 9; }
+    #demo-phone .screen { position: absolute; left: 14px; top: 14px; width: 452px; height: 952px; border-radius: 52px; overflow: hidden; background: #F1F5F9; }
+    .demo-scr { position: absolute; inset: 0; }
+    .demo-scr img { position: absolute; left: 0; top: 0; width: 452px; display: block; }
+
+    .demo-ring { position: absolute; border: 5px solid #22D3EE; border-radius: 16px; box-shadow: 0 0 0 9px rgba(34, 211, 238, .25); }
+    .demo-finger { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; z-index: 8;
+      background: rgba(255, 255, 255, .88); box-shadow: 0 8px 22px rgba(0, 0, 0, .45), 0 0 0 4px rgba(255, 255, 255, .4); }
+    .demo-spark { position: absolute; left: 226px; top: 520px; width: 14px; height: 14px; border-radius: 50%; background: #A5F3FC; box-shadow: 0 0 16px #A5F3FC; }
+  </style>
+
+  <div id="root" data-composition-id="demo" data-width="1080" data-height="1920">
+    <div id="demo-cap1" class="demo-cap clip" data-start="0" data-duration="3.2" data-track-index="2">
+      <div class="in"><span class="step">Step 1</span><span class="big">Pick a <em>template</em></span></div>
+    </div>
+    <div id="demo-cap2" class="demo-cap clip" data-start="3.2" data-duration="1.9" data-track-index="2">
+      <div class="in"><span class="step">Step 2</span><span class="big">Tap <em>create</em></span></div>
+    </div>
+    <div id="demo-cap3" class="demo-cap clip" data-start="5.1" data-duration="3.4" data-track-index="2">
+      <div class="in"><span class="step">Done</span><span class="big">Ready to <em>share</em></span></div>
+    </div>
+
+    <div id="demo-phone" data-layout-allow-overflow data-layout-allow-caption-zone>
+      <div class="frame"></div>
+      <div class="screen">
+        <div id="demo-p1" class="demo-scr clip" data-start="0" data-duration="3.4" data-track-index="1">
+          <img id="demo-p1-img" src="assets/screenshots/screen-1.png" alt="" />
+          <div id="demo-ring" class="demo-ring" style="left:16px; top:200px; width:420px; height:290px;"></div>
+          <div id="demo-finger1" class="demo-finger" style="left:177px; top:560px;"></div>
+        </div>
+        <div id="demo-p2" class="demo-scr clip" data-start="3.2" data-duration="2.0" data-track-index="1">
+          <img src="assets/screenshots/screen-2.png" alt="" />
+          <div id="demo-finger2" class="demo-finger" style="left:226px; top:556px;"></div>
+          <div id="demo-sparks"></div>
+        </div>
+        <div id="demo-p3" class="demo-scr clip" data-start="4.9" data-duration="3.6" data-track-index="1">
+          <img id="demo-p3-img" src="assets/screenshots/screen-3.png" alt="" />
+        </div>
+      </div>
+      <div class="notch"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const enter = (sel, t) => tl.fromTo(sel, { y: 40, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, t);
+    const leave = (sel, t) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: 'power1.in' }, t);
+
+    // The phone rises.
+    tl.fromTo('#demo-phone', { y: 500, rotate: 4, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, 0);
+
+    // Captions (animate the .in child, never the .clip).
+    enter('#demo-cap1 .in', 0.15); leave('#demo-cap1 .in', 2.9);
+    enter('#demo-cap2 .in', 3.2); leave('#demo-cap2 .in', 4.8);
+    enter('#demo-cap3 .in', 5.1);
+
+    // Screen 1: the page scrolls down; the finger picks a card.
+    tl.fromTo('#demo-p1-img', { y: -134 }, { y: -927, duration: 1.6, ease: 'power2.inOut' }, 0.7);
+    tl.fromTo('#demo-ring', { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'power2.out' }, 2.75);
+    tl.fromTo('#demo-finger1', { x: 140, y: 220, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.55, ease: 'power2.out' }, 2.1);
+    tl.fromTo('#demo-finger1', { scale: 1 }, { scale: 0.7, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 2.68);
+
+    // Screen 2: slides in from the right; the finger taps; sparks.
+    tl.fromTo('#demo-p2', { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: 'power3.out' }, 3.2);
+    tl.fromTo('#demo-finger2', { x: 120, y: 200, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, 3.8);
+    tl.fromTo('#demo-finger2', { scale: 1 }, { scale: 0.7, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 4.4);
+    const sparks = document.getElementById('demo-sparks');
+    for (let i = 0; i < 14; i++) {
+      const c = document.createElement('i');
+      c.className = 'demo-spark';
+      sparks.appendChild(c);
+      const a = (i / 14) * Math.PI * 2, r = 110 + (i % 3) * 40;
+      tl.fromTo(c, { x: 0, y: 0, scale: 0.4, opacity: 0 },
+        { x: Math.cos(a) * r, y: Math.sin(a) * r - 40, scale: 1, opacity: 1, duration: 0.35, ease: 'power2.out' }, 4.5 + (i % 4) * 0.03);
+      tl.to(c, { opacity: 0, duration: 0.35 }, 4.85 + (i % 4) * 0.03);
+    }
+
+    // Screen 3: the result appears and scrolls a little.
+    tl.fromTo('#demo-p3', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' }, 4.9);
+    tl.fromTo('#demo-p3-img', { y: 0 }, { y: -60, duration: 2.2, ease: 'sine.inOut' }, 6.0);
+
+    // The phone leaves before the closing.
+    tl.to('#demo-phone', { opacity: 0, scale: 0.88, duration: 0.4, ease: 'power2.in' }, 8.05);
+    tl.fromTo('#demo-cap3 .in', { opacity: 1 }, { opacity: 0, duration: 0.3 }, 8.1);
+    window.__timelines['demo'] = tl;
+  </script>
+</template>
